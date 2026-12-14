@@ -7,15 +7,16 @@
  */
 const QUARTERLY_SHOCKS={
  globalDownturn:{id:'global-downturn',kind:'external',name:'Global recession',strap:'Export orders and investment fall together.',growth:-1.15,inflation:-.18,sterling:-1.2,bank:5,household:4,confidence:-7,duration:4},
- energy:{id:'energy-crunch',kind:'fuel',name:'Energy-price shock',strap:'Imported fuel costs hit households and firms.',growth:-.5,inflation:1.15,sterling:-1.8,bank:1,household:7,confidence:-5,duration:5},
- finance:{id:'credit-seizure',kind:'financial',name:'Credit-market seizure',strap:'Funding costs rise and banks restrict lending.',growth:-.9,inflation:-.12,sterling:-2.2,bank:18,household:8,confidence:-11,duration:5},
+ energy:{id:'energy-crunch',kind:'fuel',name:'Energy bills soar',strap:'Imported fuel costs hit households and firms.',growth:-.5,inflation:1.15,sterling:-1.8,bank:1,household:7,confidence:-5,duration:5},
+ finance:{id:'credit-seizure',kind:'financial',name:'Banks cut lending',strap:'Funding costs rise and banks restrict lending.',growth:-.9,inflation:-.12,sterling:-2.2,bank:18,household:8,confidence:-11,duration:5},
  trade:{id:'trade-disruption',kind:'external',name:'Trade disruption',strap:'Imports cost more while export demand weakens.',growth:-.45,inflation:.55,sterling:-1.4,bank:2,household:3,confidence:-4,duration:4},
- housing:{id:'housing-correction',kind:'internal',name:'Housing correction',strap:'Falling prices expose leveraged households.',growth:-.55,inflation:-.08,sterling:-.4,bank:7,household:13,confidence:-6,duration:5},
+ housing:{id:'housing-correction',kind:'internal',name:'House prices fall',strap:'House prices fall. Some families owe more than their homes are worth.',growth:-.55,inflation:-.08,sterling:-.4,bank:7,household:13,confidence:-6,duration:5},
  productivity:{id:'productivity-breakthrough',kind:'positive',name:'Productivity breakthrough',strap:'Firms can produce more without raising prices.',growth:.75,inflation:-.2,sterling:1.1,bank:-2,household:-2,confidence:8,duration:6},
  investment:{id:'investment-wave',kind:'positive',name:'Investment wave',strap:'Business investment and hiring accelerate.',growth:.5,inflation:.08,sterling:.7,bank:-1,household:-1,confidence:6,duration:5}
 };
 
 const CAMPAIGN_SCHEDULES={
+ first:[[2,'energy'],[6,'investment'],[11,'trade'],[16,'productivity']],
  sandbox:[],
  recovery:[[1,'globalDownturn'],[10,'productivity']],
  stability:[[5,'housing']],
