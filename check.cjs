@@ -76,3 +76,23 @@ const qscore=qapi.quarterlyScore(qstate,qstart,{growth:-20,inflation:40,unemploy
 assert(qapi.quarterlyScore({...qstart,inflation:31},qstart,{}).lost,'inflation crisis must end the government');
 for(const [mission,quarters]of [['sandbox',20],['recovery',20],['stability',40],['resilience',40]]){let state=qapi.quarterlyInitial(d,{...DEFAULTS,shockMode:'events'},mission);for(let q=1;q<=quarters;q++){const event=qapi.scheduledQuarterlyShock(mission,q,2026,true);state=qapi.quarterlyStep(state,d,p,{...DEFAULTS,shockMode:'events'},{shock:event});const game=qapi.quarterlyScore(state,qstart,{growth:-20,inflation:40,unemployment:30,debt:300,termQuarters:quarters});if(quarters===40&&q<40)assert(!game.won,'ten-year mission must not end after five years');}assert.strictEqual(state.quarter,quarters);}
 console.log('PASS: quarterly stock-flow identity, bounded feedbacks, shock transmission, mission schedules and target scoring.');
+
+// Every opening mission decision must have three valid, playable responses.
+vm.runInContext(fs.readFileSync(dir+'campaign.js','utf8')+';globalThis.firstTerm={EVENT_CHOICES,MISSION_TARGETS};',ctx);
+const {EVENT_CHOICES,MISSION_TARGETS}=ctx.firstTerm;
+for(const index of [0,1,2])for(const taxIncrease of [0,10]){
+ const plan={...p,tax:{tax16:taxIncrease}};
+ const first=qapi.quarterlyInitial(d,DEFAULTS,'first');
+ let current=first;
+ for(let quarter=1;quarter<=20;quarter++){
+  const event=qapi.scheduledQuarterlyShock('first',quarter,2026,true);
+  if(quarter===2)assert.strictEqual(event.id,'energy-crunch');
+  const response=event?EVENT_CHOICES[event.id][index].effect:{};
+  current=qapi.quarterlyStep(current,d,plan,DEFAULTS,{shock:event,response});
+  assert(Number.isFinite(current.debt));
+  const outcome=qapi.quarterlyScore(current,first,MISSION_TARGETS.first);
+  assert(!outcome.lost);
+  assert.strictEqual(outcome.won,quarter===20 && taxIncrease===10);
+ }
+}
+console.log('PASS: the opening mission has winning and losing paths for each event response.');
